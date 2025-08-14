@@ -1,0 +1,31 @@
+<h2>Product List</h2>
+
+<!-- Debug view -->
+<pre *ngIf="products.length > 0">{{ products | json }}</pre>
+
+<!-- Product Table -->
+<table *ngIf="products.length > 0; else noProducts" border="1" cellpadding="8" cellspacing="0">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Price</th>
+      <th>Brand</th>
+      <th>In Stock</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let p of products">
+      <td>{{ p._id }}</td>
+      <td>{{ p.pName }}</td>
+      <td>₹{{ p.pPrice }}</td>
+      <td>{{ p.pBrand }}</td>
+      <td>{{ p.pIsInStock ? 'Yes' : 'No' }}</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- Fallback message -->
+<ng-template #noProducts>
+  <p>No products found. Add some using the form.</p>
+</ng-template>

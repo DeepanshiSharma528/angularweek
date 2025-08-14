@@ -1,0 +1,20 @@
+<h2>Add New Product</h2>
+
+<form>
+  <label>ID:</label>
+  <input type="number" [(ngModel)]="product._id" name="_id"><br><br>
+
+  <label>Name:</label>
+  <input type="text" [(ngModel)]="product.pName" name="pName"><br><br>
+
+  <label>Price:</label>
+  <input type="number" [(ngModel)]="product.pPrice" name="pPrice"><br><br>
+
+  <label>Brand:</label>
+  <input type="text" [(ngModel)]="product.pBrand" name="pBrand"><br><br>
+
+  <label>In Stock:</label>
+  <input type="checkbox" [(ngModel)]="product.pIsInStock" name="pIsInStock"><br><br>
+
+  <button type="button" (click)="add()">Add Product</button>
+</form>
